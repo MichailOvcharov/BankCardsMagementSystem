@@ -1,0 +1,192 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: Ovcharov_Michail
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: full_name
+                  value: "Иван Иванов Иванович"
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: full_name
+                  value: "Петров Петр Петрович"
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: full_name
+                  value: "Сидорова Анна Владимировна"
+
+  - changeSet:
+      id: 4
+      author: Ovcharov_Michail
+      changes:
+        - insert:
+            tableName: cards
+            columns:
+              - column:
+                  name: card_number_encrypted
+                  value: "encrypted_1111222233334444"
+              - column:
+                  name: card_number_masked
+                  value: "**** **** **** 4444"
+              - column:
+                  name: owner_id
+                  value: 1
+              - column:
+                  name: expiry_date
+                  value: "2026-12-31"
+              - column:
+                  name: status
+                  value: "ACTIVE"
+              - column:
+                  name: balance
+                  value: 10000.00
+
+        - insert:
+            tableName: cards
+            columns:
+              - column:
+                  name: card_number_encrypted
+                  value: "encrypted_5555666677778888"
+              - column:
+                  name: card_number_masked
+                  value: "**** **** **** 8888"
+              - column:
+                  name: owner_id
+                  value: 1
+              - column:
+                  name: expiry_date
+                  value: "2025-06-30"
+              - column:
+                  name: status
+                  value: "ACTIVE"
+              - column:
+                  name: balance
+                  value: 5000.00
+
+        - insert:
+            tableName: cards
+            columns:
+              - column:
+                  name: card_number_encrypted
+                  value: "encrypted_9999000011112222"
+              - column:
+                  name: card_number_masked
+                  value: "**** **** **** 2222"
+              - column:
+                  name: owner_id
+                  value: 2
+              - column:
+                  name: expiry_date
+                  value: "2027-03-15"
+              - column:
+                  name: status
+                  value: "BLOCKED"
+              - column:
+                  name: balance
+                  value: 7500.00
+
+        - insert:
+            tableName: cards
+            columns:
+              - column:
+                  name: card_number_encrypted
+                  value: "encrypted_3333444455556666"
+              - column:
+                  name: card_number_masked
+                  value: "**** **** **** 6666"
+              - column:
+                  name: owner_id
+                  value: 3
+              - column:
+                  name: expiry_date
+                  value: "2024-11-30"
+              - column:
+                  name: status
+                  value: "EXPIRED"
+              - column:
+                  name: balance
+                  value: 12000.00
+
+  - changeSet:
+      id: 5
+      author: Ovcharov_Michail
+      changes:
+        - insert:
+            tableName: transfers
+            columns:
+              - column:
+                  name: from_card_id
+                  value: 1
+              - column:
+                  name: to_card_id
+                  value: 3
+              - column:
+                  name: amount
+                  value: 5000.0000
+              - column:
+                  name: status
+                  value: "COMPLETED"
+              - column:
+                  name: completed_at
+                  valueComputed: CURRENT_TIMESTAMP
+
+        - insert:
+            tableName: transfers
+            columns:
+              - column:
+                  name: from_card_id
+                  value: 2
+              - column:
+                  name: to_card_id
+                  value: 4
+              - column:
+                  name: amount
+                  value: 1250.5000
+              - column:
+                  name: status
+                  value: "COMPLETED"
+              - column:
+                  name: completed_at
+                  valueComputed: CURRENT_TIMESTAMP
+
+        - insert:
+            tableName: transfers
+            columns:
+              - column:
+                  name: from_card_id
+                  value: 3
+              - column:
+                  name: to_card_id
+                  value: 1
+              - column:
+                  name: amount
+                  value: 3000.7500
+              - column:
+                  name: status
+                  value: "PENDING"
+
+        - insert:
+            tableName: transfers
+            columns:
+              - column:
+                  name: from_card_id
+                  value: 4
+              - column:
+                  name: to_card_id
+                  value: 2
+              - column:
+                  name: amount
+                  value: 800.2500
+              - column:
+                  name: status
+                  value: "FAILED"
+              - column:
+                  name: completed_at
+                  valueComputed: CURRENT_TIMESTAMP

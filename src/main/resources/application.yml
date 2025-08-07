@@ -1,0 +1,26 @@
+#
+# application.yml — главный конфигурационный файл Spring Boot.
+
+#Что нужно сделать:
+#  - Указать настройки подключения к базе данных.
+#  - Указать порт приложения.
+#  - Настроить параметры безопасности и JWT.
+#  - Включить Swagger UI.
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5433/bankcards
+    username: postgres
+    password: michail
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/migration/rootChangeLog.yaml
+
+    jpa:
+      generate-ddl: false
+      hibernate:
+        ddl-auto: none
+      show-sql: true
+
